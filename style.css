@@ -1,0 +1,296 @@
+/* =========================================
+   RESET & BASE STYLES
+========================================= */
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+    font-family: 'Segoe UI', Tahoma, sans-serif; 
+}
+
+body { 
+    background-color: #FFF5F8; /* Soft Pink Background */
+    color: #5E5873; /* Deep Purple Text */
+    min-height: 100vh; 
+}
+
+/* =========================================
+   HEADER & NAVIGATION (FIX LOGO DISINI)
+========================================= */
+header { 
+    background-color: #ffffff; 
+    padding: 15px 30px; 
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05); 
+}
+
+nav { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    max-width: 1200px; 
+    margin: 0 auto; 
+}
+
+/* PERBAIKAN LOGO: Kunci tinggi dan lebarnya agar tidak kebesaran */
+nav .logo img {
+    height: 45px;          /* Atur tinggi logo di sini (kecilin angkanya kalau masih kebesaran) */
+    max-width: 200px;      /* Batas maksimal lebar logo */
+    object-fit: contain;   /* Memastikan gambar tidak gepeng/pecah */
+    display: block;
+}
+
+nav ul { 
+    display: flex; 
+    list-style: none; 
+    gap: 20px; 
+}
+
+nav ul li a { 
+    text-decoration: none; 
+    color: #5E5873; 
+    font-weight: 600; 
+    transition: color 0.3s;
+}
+
+nav ul li a:hover { 
+    color: #BBA6FF; /* Purple Accent saat di-hover */
+}
+
+/* =========================================
+   STEP 1: SELECTION UI (PILIH FRAME)
+========================================= */
+.selection-container { 
+    text-align: center; 
+    max-width: 800px; 
+    margin: 50px auto; 
+    padding: 20px; 
+}
+
+.selection-container h2 { 
+    margin-bottom: 10px; 
+    color: #5E5873; 
+}
+
+.frame-options { 
+    display: flex; 
+    justify-content: center; 
+    gap: 30px; 
+    margin-top: 30px; 
+    flex-wrap: wrap; 
+}
+
+.frame-card { 
+    background: #fff; 
+    padding: 15px; 
+    border-radius: 15px; 
+    cursor: pointer; 
+    transition: transform 0.3s; 
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05); 
+    width: 200px; 
+}
+
+.frame-card:hover { 
+    transform: translateY(-5px); 
+    outline: 3px solid #BBA6FF; 
+}
+
+.frame-card img { 
+    width: 100%; 
+    height: auto; 
+    border-radius: 8px; 
+    margin-bottom: 10px; 
+    background-color: #f0f0f0; 
+}
+
+/* =========================================
+   STEP 2: SPLIT VIEW LAYOUT (KIRI & KANAN)
+========================================= */
+.booth-container { 
+    display: flex; 
+    flex-wrap: wrap; 
+    max-width: 1100px; 
+    margin: 30px auto; 
+    gap: 30px; 
+    padding: 20px; 
+    justify-content: center; 
+    align-items: flex-start; 
+}
+
+/* =========================================
+   KOLOM KIRI: KAMERA REALTIME
+========================================= */
+.camera-section { 
+    flex: 1; 
+    min-width: 350px; 
+    max-width: 500px; 
+    background: #fff; 
+    padding: 20px; 
+    border-radius: 15px; 
+    box-shadow: 0 8px 24px rgba(94, 88, 115, 0.1); 
+    text-align: center; 
+}
+
+.camera-header { 
+    margin-bottom: 15px; 
+    font-weight: bold; 
+    color: #BBA6FF; 
+    font-size: 1.2rem; 
+}
+
+.video-wrapper { 
+    position: relative; 
+    width: 100%; 
+    aspect-ratio: 4 / 3; 
+    background-color: #333; 
+    border-radius: 10px; 
+    overflow: hidden; 
+    margin-bottom: 20px; 
+}
+
+#webcam { 
+    width: 100%; 
+    height: 100%; 
+    object-fit: cover; 
+    transform: scaleX(-1); /* Efek Cermin (Mirror) */
+}
+
+#pose-overlay { 
+    position: absolute; 
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100%; 
+    object-fit: cover; 
+    pointer-events: none; 
+}
+
+#countdown { 
+    position: absolute; 
+    top: 50%; 
+    left: 50%; 
+    transform: translate(-50%, -50%); 
+    font-size: 100px; 
+    font-weight: bold; 
+    color: #FF8EC1; 
+    text-shadow: 2px 2px 10px rgba(255,255,255,0.9); 
+    display: none; 
+}
+
+#pose-overlay { 
+    position: absolute; 
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100%; 
+    object-fit: cover; /* atau ganti 'contain' kalau gambarnya kepotong */
+    pointer-events: none; 
+    opacity: 0.6; /* Transparansi overlay (0.0 sampai 1.0) */
+    z-index: 10;
+}
+
+/* =========================================
+   KOLOM KANAN: PREVIEW STRIP (HASIL)
+========================================= */
+.preview-section { 
+    flex: 1; 
+    min-width: 300px; 
+    max-width: 400px; 
+    background: #fff; 
+    padding: 20px; 
+    border-radius: 15px; 
+    box-shadow: 0 8px 24px rgba(94, 88, 115, 0.1); 
+    text-align: center; 
+    display: flex; 
+    flex-direction: column; 
+    align-items: center; 
+}
+
+.preview-section h3 { 
+    margin-bottom: 15px; 
+}
+
+.canvas-wrapper { 
+    width: 100%; 
+    max-width: 250px; 
+    background: #f9f9f9; 
+    border: 1px solid #ddd; 
+    border-radius: 8px; 
+    overflow: hidden; 
+}
+
+#photo-strip { 
+    width: 100%; 
+    height: auto; 
+    display: block; 
+}
+
+
+.btn-primary, .btn-accent { 
+    border: none; 
+    padding: 12px 25px; 
+    border-radius: 25px; 
+    font-size: 16px; 
+    font-weight: bold; 
+    cursor: pointer; 
+    transition: all 0.3s ease; 
+    width: 100%; 
+    display: block; 
+    text-align: center; 
+    text-decoration: none; 
+}
+
+.btn-primary { 
+    background-color: #BBA6FF; 
+    color: white; 
+    margin-top: 15px; 
+}
+
+.btn-primary:hover { 
+    background-color: #a38cff; 
+    transform: translateY(-2px);
+}
+
+.btn-accent { 
+    background-color: #FF8EC1; 
+    color: white; 
+}
+
+.btn-accent:hover {
+    background-color: #ff76b2;
+    transform: translateY(-2px);
+}
+
+.btn-accent:disabled { 
+    background-color: #ccc; 
+    cursor: not-allowed; 
+    transform: none;
+}
+
+/* =========================================
+   STYLE TOMBOL RETAKE
+========================================= */
+.retake-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.retake-buttons button {
+    background-color: #8DD8FF;
+    color: #5E5873;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.retake-buttons button:hover {
+    background-color: #BBA6FF;
+    color: white;
+    transform: scale(1.1);
+}

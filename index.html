@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virtual Photoism - CORTIS</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="img/favicon.png" type="image/png">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="logo">
+                <img src="img/mainLogo.jpg" alt="Logo">
+            </a>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <main>
+        <!-- STEP 1: PILIH FRAME -->
+        <div id="step-1" class="selection-container">
+            <h2>Pilih Frame CORTIS Favoritmu</h2>
+            <p>Pilih template untuk memulai sesi foto</p>
+            <div class="frame-options">
+                <!-- Tambahkan parameter 'tema1' atau 'tema2' -->
+                <div class="frame-card" onclick="selectFrame('img/frameCortis-Keonho.png', 'tema1')">
+                    <img src="img/frameCortis-Keonho.png" alt="Frame Gelap">
+                    <p>CORTIS - Keonho V1</p>
+                </div>
+                <div class="frame-card" onclick="selectFrame('img/frameCortis-Keonho2.png', 'tema2')">
+                    <img src="img/frameCortis-Keonho2.png" alt="Frame Terang">
+                    <p>CORTIS Keonho V2</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- STEP 2: PHOTOBOOTH (Split View) -->
+        <div id="step-2" class="booth-container" style="display: none;">
+            
+           <!-- Kolom Kiri: Kamera Realtime -->
+            <div class="camera-section">
+                <div class="camera-header">
+                    <h3>Pose <span id="pose-counter">1</span> / 4</h3>
+                </div>
+                <div class="video-wrapper">
+                    <video id="webcam" autoplay playsinline></video>
+                    <div id="countdown">3</div>
+                    <!-- Overlay transparan karakter AI yang ganti-ganti per pose -->
+                    <img id="pose-overlay" src="" alt="Overlay Pose">
+                </div>
+                <button id="capture-btn" class="btn-accent">Ambil Foto (3s)</button>
+                <!-- Tombol Flip Kamera Baru -->
+                <button id="flip-btn" class="btn-primary" style="margin-top: 10px; background-color: #8DD8FF; color: #5E5873;">🪞 Flip Kamera</button>
+            </div>
+
+            <!-- Kolom Kanan: Live Preview Strip -->
+            <div class="preview-section">
+                <h3>Hasil Photo Strip</h3>
+                <div class="canvas-wrapper">
+                    <canvas id="photo-strip"></canvas>
+                </div>
+                
+                <!-- MENU RETAKE (Baru) -->
+                <div id="retake-section" style="display: none; margin-top: 15px; text-align: center;">
+                    <p style="font-weight: bold; margin-bottom: 5px;">Mau Retake Pose?</p>
+                    <div class="retake-buttons">
+                        <button onclick="prepareRetake(0)">1</button>
+                        <button onclick="prepareRetake(1)">2</button>
+                        <button onclick="prepareRetake(2)">3</button>
+                        <button onclick="prepareRetake(3)">4</button>
+                    </div>
+                </div>
+
+                <a id="download-btn" class="btn-primary" style="display: none; margin-top: 15px;" download="CORTIS-Photoism.png">Download Photo Strip</a>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>>>
